@@ -26,9 +26,18 @@ $user_id = $_SESSION['user_id'];
     <input type="number" name="amount" class="form-control mb-2" step="0.001" min="0.001" placeholder="Amount" required>
     <input type="date" name="transaction_date" class="form-control mb-2" required>
     <input type="text" name="description" class="form-control mb-2" placeholder="Description">
+    <div class="mb-2">
+        <?php
+        $result = mysqli_query($conn, "SELECT * FROM tags");
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo "<label class='me-3'><input type='checkbox' name='tags[]' value='" . $row['tag_id'] . "'> " . $row['tag_name'] . "</label>";
+        }
+        ?>
+    </div>
     <input type="submit" value="Save" class="btn btn-success">
 </form>
 
 </div>
 </body>
+
 </html>
