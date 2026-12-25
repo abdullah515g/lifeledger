@@ -18,6 +18,7 @@ $result = mysqli_query($conn, "SELECT * FROM accounts WHERE account_id='$account
 if (mysqli_num_rows($result) == 1 && $amount > 0) {
     mysqli_query($conn, "INSERT INTO transactions (account_id, category_id, amount, transaction_date, description)
                          VALUES ('$account_id', '$category_id', '$amount', '$date', '$description')");
+                         
     $id = mysqli_insert_id($conn);
     if (isset($_POST['tags'])) {
         foreach ($_POST['tags'] as $tag) {
