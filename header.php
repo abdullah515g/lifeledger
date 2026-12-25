@@ -22,7 +22,6 @@ if (!isset($_SESSION['user_id'])) {
             <a class="nav-link" href="index.php">Dashboard</a>
             <a class="nav-link" href="accounts.php">Accounts</a>
             <a class="nav-link" href="transactions.php">Transactions</a>
-            <a class="nav-link" href="reports.php">Reports</a>
             <a class="nav-link" href="logout.php">Logout</a>
         </div>
     </div>
