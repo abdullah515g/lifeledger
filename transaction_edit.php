@@ -31,7 +31,7 @@ if (!$t) {
         $result = mysqli_query($conn, "SELECT * FROM categories");
         while ($row = mysqli_fetch_assoc($result)) {
             $sel = $row['category_id'] == $t['category_id'] ? "selected" : "";
-            echo "<option value='" . $row['category_id'] . "' $sel>" . $row['category_name'] . " (" . $row['category_type'] . ")</option>";
+            echo "<option value='" . $row['category_id'] . "' $sel>" . $row['category_name'] . "</option>";
         }
         ?>
     </select>

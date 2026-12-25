@@ -17,9 +17,13 @@ $user_id = $_SESSION['user_id'];
     </select>
     <select name="category_id" class="form-select mb-2" required>
         <?php
-        $result = mysqli_query($conn, "SELECT * FROM categories");
-        while ($row = mysqli_fetch_assoc($result)) {
-            echo "<option value='" . $row['category_id'] . "'>" . $row['category_name'] . " (" . $row['category_type'] . ")</option>";
+        foreach (['Income', 'Expense'] as $type) {
+            echo "<optgroup label='$type'>";
+            $result = mysqli_query($conn, "SELECT * FROM categories WHERE category_type='$type'");
+            while ($row = mysqli_fetch_assoc($result)) {
+                echo "<option value='" . $row['category_id'] . "'>" . $row['category_name'] . "</option>";
+            }
+            echo "</optgroup>";
         }
         ?>
     </select>
