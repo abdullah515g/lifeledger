@@ -32,7 +32,6 @@ if (isset($_GET['deleted'])) {
         <th>Actions</th>
     </tr>
     <?php
-    // shortcut: reads the transactions of all users, slow if the table gets very big
     $result = mysqli_query($conn, "SELECT * FROM transactions ORDER BY transaction_date DESC");
     while ($t = mysqli_fetch_assoc($result)) {
         $id = $t['transaction_id'];

@@ -19,7 +19,6 @@ if (mysqli_num_rows($result) == 1 && $amount > 0) {
     mysqli_query($conn, "INSERT INTO transactions (account_id, category_id, amount, transaction_date, description)
                          VALUES ('$account_id', '$category_id', '$amount', '$date', '$description')");
 
-    // the new transaction has the biggest id in this account
     $result = mysqli_query($conn, "SELECT MAX(transaction_id) AS new_id FROM transactions WHERE account_id='$account_id'");
     $row = mysqli_fetch_assoc($result);
     $id = $row['new_id'];

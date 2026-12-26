@@ -20,7 +20,6 @@ if (!$t) {
     die("Transaction not found");
 }
 
-// the old account and the new account must both belong to the user
 $old_account = $t['account_id'];
 $old = mysqli_query($conn, "SELECT * FROM accounts WHERE account_id='$old_account' AND user_id='$user_id'");
 $new = mysqli_query($conn, "SELECT * FROM accounts WHERE account_id='$account_id' AND user_id='$user_id'");

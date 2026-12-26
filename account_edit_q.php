@@ -15,7 +15,6 @@ $balance = $_POST['initial_balance'];
 $result = mysqli_query($conn, "SELECT * FROM accounts WHERE user_id='$user_id' AND account_name='$name'");
 $row = mysqli_fetch_assoc($result);
 
-// the name is used by another account
 if ($row && $row['account_id'] != $id) {
     header("Location: accounts.php?error=1");
 } else {
@@ -24,4 +23,3 @@ if ($row && $row['account_id'] != $id) {
     header("Location: accounts.php?updated=1");
 }
 exit();
-?>

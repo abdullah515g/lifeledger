@@ -11,7 +11,7 @@ A PHP and MySQL website for tracking personal income and expenses.
 
 1. Copy the project folder to `C:\xampp\htdocs\ld`.
 2. Open the XAMPP Control Panel and start Apache and MySQL.
-3. Open `http://localhost/phpmyadmin`, click **Import**, choose `lifeledger_import.sql`, and run it. It creates the `lifeledger` database, so there must not be an existing one with tables.
+3. Open `http://localhost/phpmyadmin`, create a new database named `lifeledger`, open it, click **Import**, choose `lifeledger.sql`, and run it.
 4. Open `http://localhost/ld`.
 
 The database connection is in `config.php` (user `root`, empty password, the XAMPP default).
