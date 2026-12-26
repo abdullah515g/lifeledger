@@ -40,6 +40,7 @@ if (isset($_GET['used'])) {
         <th>Name</th>
         <th>Type</th>
         <th>Opening balance</th>
+        <th>Actions</th>
     </tr>
     <?php
     $result = mysqli_query($conn, "SELECT * FROM accounts WHERE user_id='$user_id'");
@@ -48,10 +49,9 @@ if (isset($_GET['used'])) {
         echo "<td>" . $row['account_name'] . "</td>";
         echo "<td>" . $row['account_type'] . "</td>";
         echo "<td>" . $row['initial_balance'] . "</td>";
-         echo "<td><a href='account_edit.php?id=" . $row['account_id'] . "'>Edit</a> | ";
-        echo "<a href='account_delete.php?id=" . $row['account_id'] . "' onclick=\"return confirm('Delete?')\">Delete</a></td>";
+        echo "<td><a href='account_edit.php?id=" . $row['account_id'] . "'>Edit</a> | ";
+        echo "<a href='account_delete.php?id=" . $row['account_id'] . "'>Delete</a></td>";
         echo "</tr>";
-       
     }
     ?>
 </table>

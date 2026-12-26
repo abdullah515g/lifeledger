@@ -1,44 +1,88 @@
 <?php
-include("header.php");
-include("config.php");
-$user_id = $_SESSION['user_id'];
-
-$result = mysqli_query($conn, "SELECT IFNULL(SUM(initial_balance), 0) AS total FROM accounts WHERE user_id='$user_id'");
-$row = mysqli_fetch_assoc($result);
-$opening = $row['total'];
-
-$income = 0;
-$expense = 0;
-
-$sql = "SELECT c.category_type, SUM(t.amount) AS total
-        FROM transactions t
-        JOIN accounts a ON t.account_id = a.account_id
-        JOIN categories c ON t.category_id = c.category_id
-        WHERE a.user_id='$user_id'
-        GROUP BY c.category_type";
-$result = mysqli_query($conn, $sql);
-while ($row = mysqli_fetch_assoc($result)) {
-    if ($row['category_type'] == 'Income') {
-        $income = $row['total'];
-    } else {
-        $expense = $row['total'];
-    }
+session_start();
+if (isset($_SESSION['user_id'])) {
+    header("Location: dashboard.php");
+    exit();
 }
-
-$balance = $opening + $income - $expense;
 ?>
+<!DOCTYPE html>
+<html lang="en">
 
-<h2>Welcome, <?php echo $_SESSION['full_name']; ?></h2>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLedger</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
 
-<table class="table">
-    <tr><th>Total balance</th><th>Income</th><th>Expenses</th></tr>
-    <tr>
-        <td><?php echo number_format($balance, 3); ?> JD</td>
-        <td class="text-success"><?php echo number_format($income, 3); ?> JD</td>
-        <td class="text-danger"><?php echo number_format($expense, 3); ?> JD</td>
-    </tr>
-</table>
+<body>
+    <nav class="navbar navbar-expand bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="index.php">LifeLedger</a>
+            <div class="navbar-nav align-items-center">
+                <a class="nav-link me-2" href="login.php">Login</a>
+                <a class="btn btn-success btn-sm" href="register.php">Register</a>
+            </div>
+        </div>
+    </nav>
 
-</div>
+    <div class="container py-5">
+        <div class="row align-items-center g-4 mb-5">
+            <div class="col-md-6">
+                <h1 class="fw-bold">Know where your money goes</h1>
+                <p class="text-secondary fs-5">Track your income and expenses, manage your accounts, and see your balance in one place.</p>
+                <a href="register.php" class="btn btn-success">Create account</a>
+                <a href="login.php" class="btn btn-outline-success">Login</a>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="text-secondary">Total balance</div>
+                        <div class="fs-1 fw-bold mb-2">735 JD</div>
+                        <div class="d-flex justify-content-between border-top py-2">
+                            <span>Salary</span>
+                            <span class="text-success fw-bold">+800</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-top py-2">
+                            <span>Utilities</span>
+                            <span class="text-danger fw-bold">-45</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-top pt-2">
+                            <span>Food</span>
+                            <span class="text-danger fw-bold">-20</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="fw-bold">Accounts</div>
+                        <div class="text-secondary">Cash, bank and wallet together.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="fw-bold">Transactions</div>
+                        <div class="text-secondary">Add income and expenses easily.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="fw-bold">Categories and tags</div>
+                        <div class="text-secondary">Keep every record organized.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

@@ -1,21 +1,26 @@
 <?php
+include("header.php");
 include("config.php");
-session_start();
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
-}
-
 $user_id = $_SESSION['user_id'];
 $id = (int)$_GET['id'];
 
-$result = mysqli_query($conn, "SELECT * FROM transactions WHERE account_id='$id'");
-
-if (mysqli_num_rows($result) > 0) {
-    header("Location: accounts.php?used=1");
-} else {
-    mysqli_query($conn, "DELETE FROM accounts WHERE account_id='$id' AND user_id='$user_id'");
-    header("Location: accounts.php?deleted=1");
+$result = mysqli_query($conn, "SELECT * FROM accounts WHERE account_id='$id' AND user_id='$user_id'");
+$row = mysqli_fetch_assoc($result);
+if (!$row) {
+    die("Account not found");
 }
-exit();
 ?>
+
+<h2>Are you sure you want to delete this account?</h2>
+<p><strong>Name:</strong> <?php echo $row['account_name']; ?></p>
+<p><strong>Type:</strong> <?php echo $row['account_type']; ?></p>
+
+<form method="post" action="account_delete_q.php">
+    <input type="hidden" name="id" value="<?php echo $id; ?>">
+    <input type="submit" value="Delete" class="btn btn-danger">
+    <a href="accounts.php" class="btn btn-secondary">Cancel</a>
+</form>
+
+</div>
+</body>
+</html>

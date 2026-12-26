@@ -1,4 +1,4 @@
--- LifeLedger - Phase 1
+-- LifeLedger database
 -- Six related tables and fictional sample data.
 -- Import once into a new or empty lifeledger database.
 -- No existing tables or records are deleted.
@@ -68,18 +68,12 @@ CREATE TABLE transaction_tags (
     ON UPDATE RESTRICT ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Sample data
-USE lifeledger;
-
--- Bcrypt hash for demonstration accounts only.
-SET @demo_hash =
-  '$2a$10$P5ehD9JNdXq.Q7hZ5tQL..yhTvQWpOt/ziFk0qeBDBnuhsaVT0.Em';
-
+-- Sample data (fictional demo users)
 INSERT INTO users (user_id, full_name, email, password_hash)
 VALUES
-  (1, 'Omar Saleh', 'omar@example.com', @demo_hash),
-  (2, 'Lina Ahmad', 'lina@example.com', @demo_hash),
-  (3, 'Rami Khalil', 'rami@example.com', @demo_hash);
+  (1, 'Omar Saleh', 'omar@example.com', 'demo123'),
+  (2, 'Lina Ahmad', 'lina@example.com', 'demo123'),
+  (3, 'Rami Khalil', 'rami@example.com', 'demo123');
 
 INSERT INTO accounts
   (account_id, user_id, account_name,
@@ -94,29 +88,32 @@ INSERT INTO categories
   (category_id, category_name, category_type)
 VALUES
   (1, 'Salary', 'Income'),
-  (2, 'Freelance', 'Income'),
-  (3, 'Food', 'Expense'),
-  (4, 'Transport', 'Expense'),
-  (5, 'Utilities', 'Expense'),
-  (6, 'Education', 'Expense');
+  (2, 'Food', 'Expense'),
+  (3, 'Freelance', 'Income'),
+  (4, 'Online Sales', 'Income'),
+  (5, 'Transport', 'Expense'),
+  (6, 'Utilities', 'Expense'),
+  (7, 'Education', 'Expense'),
+  (8, 'Health', 'Expense'),
+  (9, 'Shopping', 'Expense'),
+  (10, 'Other', 'Expense');
 
 INSERT INTO transactions
   (transaction_id, account_id, category_id,
    amount, transaction_date, description)
 VALUES
   (1, 2, 1, 800.000, '2026-11-01', 'November salary'),
-  (2, 1, 3, 12.500, '2026-11-02', 'Lunch'),
-  (3, 1, 4, 5.000, '2026-11-03', 'Bus fare'),
-  (4, 2, 5, 45.000, '2026-11-04', 'Electricity bill'),
-  (5, 3, 2, 120.000, '2026-11-05', 'Design task'),
-  (6, 3, 6, 30.000, '2026-11-06', 'Course book'),
-  (7, 1, 3, 18.750, '2026-11-07', 'Groceries'),
-  (8, 2, 2, 150.000, '2026-11-08', 'Website task');
+  (2, 1, 2, 12.500, '2026-11-02', 'Lunch'),
+  (3, 1, 5, 5.000, '2026-11-03', 'Bus fare'),
+  (4, 2, 6, 45.000, '2026-11-04', 'Electricity bill'),
+  (5, 3, 3, 120.000, '2026-11-05', 'Design task'),
+  (6, 3, 7, 30.000, '2026-11-06', 'Course book'),
+  (7, 1, 2, 18.750, '2026-11-07', 'Groceries'),
+  (8, 2, 3, 150.000, '2026-11-08', 'Website task');
 
 INSERT INTO tags (tag_id, tag_name) VALUES
-  (1, 'Essential'), (2, 'University'),
-  (3, 'Work'), (4, 'Monthly');
+  (1, 'Essential'),
+  (2, 'Monthly');
 
 INSERT INTO transaction_tags (transaction_id, tag_id)
-VALUES (1, 3), (1, 4), (2, 1), (3, 2),
-       (4, 1), (4, 4), (5, 3), (6, 2);
+VALUES (1, 2), (2, 1), (3, 1), (4, 1), (4, 2), (7, 1);

@@ -17,13 +17,9 @@ $user_id = $_SESSION['user_id'];
     </select>
     <select name="category_id" class="form-select mb-2" required>
         <?php
-        foreach (['Income', 'Expense'] as $type) {
-            echo "<optgroup label='$type'>";
-            $result = mysqli_query($conn, "SELECT * FROM categories WHERE category_type='$type'");
-            while ($row = mysqli_fetch_assoc($result)) {
-                echo "<option value='" . $row['category_id'] . "'>" . $row['category_name'] . "</option>";
-            }
-            echo "</optgroup>";
+        $result = mysqli_query($conn, "SELECT * FROM categories ORDER BY category_type ASC");
+        while ($row = mysqli_fetch_assoc($result)) {
+            echo "<option value='" . $row['category_id'] . "'>" . $row['category_type'] . " - " . $row['category_name'] . "</option>";
         }
         ?>
     </select>
@@ -34,7 +30,8 @@ $user_id = $_SESSION['user_id'];
         <?php
         $result = mysqli_query($conn, "SELECT * FROM tags");
         while ($row = mysqli_fetch_assoc($result)) {
-            echo "<label class='me-3'><input type='checkbox' name='tags[]' value='" . $row['tag_id'] . "'> " . $row['tag_name'] . "</label>";
+            $tag_id = $row['tag_id'];
+            echo "<label class='me-3'><input type='checkbox' name='tag$tag_id'> " . $row['tag_name'] . "</label>";
         }
         ?>
     </div>
@@ -43,5 +40,4 @@ $user_id = $_SESSION['user_id'];
 
 </div>
 </body>
-
 </html>

@@ -19,9 +19,9 @@ if (!isset($_SESSION['user_id'])) {
 <body>
     <nav class="navbar navbar-expand bg-white border-bottom">
         <div class="container flex-wrap">
-            <a class="navbar-brand" href="index.php">LifeLedger</a>
+            <a class="navbar-brand" href="dashboard.php">LifeLedger</a>
             <div class="navbar-nav ms-sm-auto">
-                <a class="nav-link" href="index.php">Dashboard</a>
+                <a class="nav-link" href="dashboard.php">Dashboard</a>
                 <a class="nav-link" href="accounts.php">Accounts</a>
                 <a class="nav-link" href="transactions.php">Transactions</a>
                 <a class="nav-link" href="logout.php">Logout</a>

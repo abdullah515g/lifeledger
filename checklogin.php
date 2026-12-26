@@ -12,7 +12,7 @@ if (mysqli_num_rows($result) == 1) {
     $row = mysqli_fetch_assoc($result);
     $_SESSION['user_id'] = $row['user_id'];
     $_SESSION['full_name'] = $row['full_name'];
-    header("Location: index.php");
+    header("Location: dashboard.php");
 } else {
     header("Location: login.php?error=1");
 }

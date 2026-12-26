@@ -4,11 +4,15 @@ include("config.php");
 $user_id = $_SESSION['user_id'];
 $id = (int)$_GET['id'];
 
-$result = mysqli_query($conn, "SELECT t.* FROM transactions t
-                               JOIN accounts a ON t.account_id = a.account_id
-                               WHERE t.transaction_id='$id' AND a.user_id='$user_id'");
+$result = mysqli_query($conn, "SELECT * FROM transactions WHERE transaction_id='$id'");
 $t = mysqli_fetch_assoc($result);
 if (!$t) {
+    die("Transaction not found");
+}
+
+$account_id = $t['account_id'];
+$check = mysqli_query($conn, "SELECT * FROM accounts WHERE account_id='$account_id' AND user_id='$user_id'");
+if (mysqli_num_rows($check) == 0) {
     die("Transaction not found");
 }
 ?>
@@ -21,21 +25,23 @@ if (!$t) {
         <?php
         $result = mysqli_query($conn, "SELECT * FROM accounts WHERE user_id='$user_id'");
         while ($row = mysqli_fetch_assoc($result)) {
-            $sel = $row['account_id'] == $t['account_id'] ? "selected" : "";
-            echo "<option value='" . $row['account_id'] . "' $sel>" . $row['account_name'] . "</option>";
+            $selected = "";
+            if ($row['account_id'] == $t['account_id']) {
+                $selected = "selected";
+            }
+            echo "<option value='" . $row['account_id'] . "' $selected>" . $row['account_name'] . "</option>";
         }
         ?>
     </select>
     <select name="category_id" class="form-select mb-2" required>
         <?php
-        foreach (['Income', 'Expense'] as $type) {
-            echo "<optgroup label='$type'>";
-            $result = mysqli_query($conn, "SELECT * FROM categories WHERE category_type='$type'");
-            while ($row = mysqli_fetch_assoc($result)) {
-                $sel = $row['category_id'] == $t['category_id'] ? "selected" : "";
-                echo "<option value='" . $row['category_id'] . "' $sel>" . $row['category_name'] . "</option>";
+        $result = mysqli_query($conn, "SELECT * FROM categories ORDER BY category_type ASC");
+        while ($row = mysqli_fetch_assoc($result)) {
+            $selected = "";
+            if ($row['category_id'] == $t['category_id']) {
+                $selected = "selected";
             }
-            echo "</optgroup>";
+            echo "<option value='" . $row['category_id'] . "' $selected>" . $row['category_type'] . " - " . $row['category_name'] . "</option>";
         }
         ?>
     </select>
@@ -46,10 +52,13 @@ if (!$t) {
         <?php
         $result = mysqli_query($conn, "SELECT * FROM tags");
         while ($row = mysqli_fetch_assoc($result)) {
-            $tag = $row['tag_id'];
-            $check = mysqli_query($conn, "SELECT * FROM transaction_tags WHERE transaction_id='$id' AND tag_id='$tag'");
-            $checked = mysqli_num_rows($check) > 0 ? "checked" : "";
-            echo "<label class='me-3'><input type='checkbox' name='tags[]' value='$tag' $checked> " . $row['tag_name'] . "</label>";
+            $tag_id = $row['tag_id'];
+            $check = mysqli_query($conn, "SELECT * FROM transaction_tags WHERE transaction_id='$id' AND tag_id='$tag_id'");
+            $checked = "";
+            if (mysqli_num_rows($check) == 1) {
+                $checked = "checked";
+            }
+            echo "<label class='me-3'><input type='checkbox' name='tag$tag_id' $checked> " . $row['tag_name'] . "</label>";
         }
         ?>
     </div>
@@ -58,5 +67,4 @@ if (!$t) {
 
 </div>
 </body>
-
 </html>

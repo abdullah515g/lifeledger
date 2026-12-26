@@ -15,7 +15,9 @@ if (mysqli_num_rows($result) > 0) {
     $sql = "INSERT INTO users (full_name, email, password_hash)
             VALUES ('$name', '$email', '$password')";
 
-    if (mysqli_query($conn, $sql)) {
+    $result = mysqli_query($conn, $sql);
+
+    if ($result) {
         header("Location: login.php?success=1");
         exit();
     } else {
@@ -24,3 +26,4 @@ if (mysqli_num_rows($result) > 0) {
 }
 
 mysqli_close($conn);
+?>

@@ -32,38 +32,44 @@ if (isset($_GET['deleted'])) {
         <th>Actions</th>
     </tr>
     <?php
-    $sql = "SELECT t.*, a.account_name, c.category_name, c.category_type
-            FROM transactions t
-            JOIN accounts a ON t.account_id = a.account_id
-            JOIN categories c ON t.category_id = c.category_id
-            WHERE a.user_id='$user_id'
-            ORDER BY t.transaction_date DESC";
-    $result = mysqli_query($conn, $sql);
-    while ($row = mysqli_fetch_assoc($result)) {
-        echo "<tr>";
-        echo "<td>" . $row['transaction_date'] . "</td>";
-        echo "<td>" . $row['account_name'] . "</td>";
-        echo "<td>" . $row['category_name'] . "</td>";
-        echo "<td>" . $row['category_type'] . "</td>";
-        echo "<td>" . $row['amount'] . "</td>";
-        echo "<td>" . $row['description'] . "</td>";
-                $tid = $row['transaction_id'];
-        $tags = mysqli_query($conn, "SELECT g.tag_name FROM transaction_tags tt
-                                     JOIN tags g ON tt.tag_id = g.tag_id
-                                     WHERE tt.transaction_id='$tid'");
-        echo "<td>";
-        while ($g = mysqli_fetch_assoc($tags)) {
-            echo $g['tag_name'] . " ";
+    // shortcut: reads the transactions of all users, slow if the table gets very big
+    $result = mysqli_query($conn, "SELECT * FROM transactions ORDER BY transaction_date DESC");
+    while ($t = mysqli_fetch_assoc($result)) {
+        $id = $t['transaction_id'];
+        $account_id = $t['account_id'];
+        $category_id = $t['category_id'];
+
+        $acc = mysqli_query($conn, "SELECT * FROM accounts WHERE account_id='$account_id' AND user_id='$user_id'");
+        if (mysqli_num_rows($acc) == 1) {
+            $a = mysqli_fetch_assoc($acc);
+
+            $cat = mysqli_query($conn, "SELECT * FROM categories WHERE category_id='$category_id'");
+            $c = mysqli_fetch_assoc($cat);
+
+            echo "<tr>";
+            echo "<td>" . $t['transaction_date'] . "</td>";
+            echo "<td>" . $a['account_name'] . "</td>";
+            echo "<td>" . $c['category_name'] . "</td>";
+            echo "<td>" . $c['category_type'] . "</td>";
+            echo "<td>" . $t['amount'] . "</td>";
+            echo "<td>" . $t['description'] . "</td>";
+            echo "<td>";
+            $links = mysqli_query($conn, "SELECT * FROM transaction_tags WHERE transaction_id='$id'");
+            while ($link = mysqli_fetch_assoc($links)) {
+                $tag_id = $link['tag_id'];
+                $tags = mysqli_query($conn, "SELECT * FROM tags WHERE tag_id='$tag_id'");
+                $tag = mysqli_fetch_assoc($tags);
+                echo $tag['tag_name'] . " ";
+            }
+            echo "</td>";
+            echo "<td><a href='transaction_edit.php?id=$id'>Edit</a> | ";
+            echo "<a href='transaction_delete.php?id=$id'>Delete</a></td>";
+            echo "</tr>";
         }
-        echo "</td>";
-        echo "<td><a href='transaction_edit.php?id=" . $row['transaction_id'] . "'>Edit</a> | ";
-        echo "<a href='transaction_delete.php?id=" . $row['transaction_id'] . "' onclick=\"return confirm('Delete?')\">Delete</a></td>";
-        echo "</tr>";
     }
     ?>
 </table>
 
 </div>
 </body>
-
 </html>
