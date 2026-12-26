@@ -1,0 +1,17 @@
+body {
+    background-color: #f4f6f5;
+}
+
+.navbar-brand {
+    color: #198754;
+    font-weight: bold;
+}
+
+.navbar .nav-link {
+    font-size: 0.9rem;
+}
+
+.navbar-brand:hover,
+.navbar .nav-link:hover {
+    color: #198754;
+}
